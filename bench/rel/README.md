@@ -94,7 +94,7 @@ GitHub release by `fetch.sh`, `SHA256SUMS.sshsig` verified against
 nfltr-pipe built from the checkout, on this harness's private relay, twice:
 the old one listens and the new one dials (`REL_PIPE_L`, `REL_PIPE_D`), then the reverse. Cells (`CROSS_CELLS`): `size-16m-both`, both half closes, a SIGTERM of each end, each relayed and direct, and, a run of its own (`CROSS_ANON_CELLS`), `anon-direct`; `REL_N` runs each (default 1). Against a `PIPE_PREV` before v0.1.7 (the direct path's ACK Frequency hard cut) a direct cell is carried relayed and `anon-direct` must exit 12 at the dialler (`REL_EXPECT_D`).
 Results in `REL_OUT/<first>-<second>/`. It exits 0 only when every run of
-both ways passed. A release moves `PIPE_PREV` to itself.
+both ways passed. A release moves `PIPE_PREV` to itself. A release before v0.2.0 is refused as a listener by nfltr-relay v2.1.90 and later (the generation 4 cut, `docs/v1-contract.md`), so `PIPE_PREV` is v0.2.0 or later.
 
 ```console
 $ make cross-version

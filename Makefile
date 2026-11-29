@@ -63,7 +63,7 @@ reliability:
 # (bench/rel/cross.sh; docs/v1-contract.md "Compatibility"); Linux with
 # docker, about 3 minutes. A check workflow job; not in make ci. A release
 # moves PIPE_PREV to itself.
-PIPE_PREV ?= v0.1.7
+PIPE_PREV ?= v0.2.0
 export PIPE_PREV
 cross-version:
 	sh bench/rel/cross.sh

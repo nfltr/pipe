@@ -133,7 +133,10 @@ sealed once; listener hint `d2`, nfltr
 `docs/decisions/direct-once-2026-11-22.md`), so against v0.1.7 a direct
 cell is carried relayed; to a listener with no account a newer dialler
 exits 12 at once, an older one 6 (its reset, carrying the listener's
-reason).
+reason). v0.2.0 is a hard cut at the relay (relay client generation 4:
+the agent wire under `nfltr.relay.v1`, which nfltr-relay v2.1.90 and later
+serve alone): those relays refuse a listener of an earlier release at once
+(exit 6, "this nfltr is too old for this relay"); its dial still works.
 
 Release files: `nfltr-pipe_<os>_<arch>` (`.exe` on Windows) for linux,
 darwin and windows on amd64 and arm64, `SHA256SUMS`, and

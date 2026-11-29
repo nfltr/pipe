@@ -18,7 +18,10 @@
 # cell is carried relayed, and in anon-direct this dialler exits 12 at
 # once (the listener's hint is the older d1), while the older dialler
 # exits 6 (its reset, naming the listener's reason: no direct path formed
-# and no account).
+# and no account). A release before v0.2.0 (relay client generation 3) is
+# refused by nfltr-relay v2.1.90 and later as a listener (the generation 4
+# hard cut: docs/v1-contract.md), so PIPE_PREV is v0.2.0 or later against
+# such a relay; between v0.2.0 and later every cell passes both ways.
 set -eu
 NFLTR_VERSION="${NFLTR_VERSION:-$(curl -fsS https://storage.googleapis.com/nfltr-downloads/nfltr/LATEST)}" # the released nfltr unless set (Makefile)
 here=$(cd "$(dirname "$0")/../.." && pwd)
