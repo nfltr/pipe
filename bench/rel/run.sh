@@ -11,6 +11,7 @@
 # Containers mount only REL_OUT and REL_BIN: on a CI runner whose docker is
 # the host's, only paths under TMPDIR are the same on both.
 set -eu
+NFLTR_VERSION="${NFLTR_VERSION:-$(curl -fsS https://storage.googleapis.com/nfltr-downloads/nfltr/LATEST)}" # the released nfltr unless set (Makefile)
 here=$(cd "$(dirname "$0")/../.." && pwd)
 out=${REL_OUT:-${TMPDIR:-/tmp}/nfltr-pipe-rel-$(date -u +%Y%m%dT%H%M%SZ)}
 mkdir -p "$out"

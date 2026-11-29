@@ -49,7 +49,10 @@ release-dryrun:
 # times (default 3), nfltr-pipe built from this checkout, nfltr and
 # nfltr-relay $(NFLTR_VERSION) from the installer, or REL_BIN=<dir> with all
 # three. Exit 0 only when every session passed.
-NFLTR_VERSION ?= v2.1.78
+# Empty: bench/rel/{run,cross}.sh take the release the downloads' LATEST
+# names (a fixed old version disappears when the downloads keep only the
+# newest releases: v2.1.78 did, and cross-version got a 404).
+NFLTR_VERSION ?=
 export NFLTR_VERSION
 reliability:
 	sh bench/rel/run.sh

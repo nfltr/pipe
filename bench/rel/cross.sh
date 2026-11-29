@@ -20,6 +20,7 @@
 # exits 6 (its reset, naming the listener's reason: no direct path formed
 # and no account).
 set -eu
+NFLTR_VERSION="${NFLTR_VERSION:-$(curl -fsS https://storage.googleapis.com/nfltr-downloads/nfltr/LATEST)}" # the released nfltr unless set (Makefile)
 here=$(cd "$(dirname "$0")/../.." && pwd)
 : "${PIPE_PREV:?the previous release, e.g. v0.1.2}" "${NFLTR_VERSION:?}"
 out=${REL_OUT:-${TMPDIR:-/tmp}/nfltr-pipe-cross-$(date -u +%Y%m%dT%H%M%SZ)}
