@@ -3,8 +3,8 @@ module github.com/nfltr/pipe
 go 1.27.2
 
 require (
-	github.com/nfltr/relay-core v0.20.10-0.20261130103005-e4597d9f15c8
-	github.com/nfltr/relay/client v0.29.5-0.20261130101709-946117bac736
+	github.com/nfltr/relay-core v0.20.10
+	github.com/nfltr/relay/client v0.29.5
 	github.com/spf13/viper v1.21.0
 )
 
@@ -22,7 +22,7 @@ require (
 	github.com/hashicorp/golang-lru/v2 v2.0.7 // indirect
 	github.com/jackpal/gateway v1.2.0 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
-	github.com/nfltr/link v0.14.1 // indirect
+	github.com/nfltr/link v0.14.2 // indirect
 	github.com/nfltr/link/pathswitch v0.1.7-0.20261130063808-8d992e59ef81 // indirect
 	github.com/nfltr/link/peerlink/quiclink v0.10.1 // indirect
 	github.com/nfltr/quic-go v0.63.1-nfltr.11 // indirect
