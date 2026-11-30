@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.2.2
+
+- **"the peer did not acknowledge the stream's end" no longer happens at
+  the end of a complete stream.** A direct session's Close returned before
+  its acknowledgement of the peer's end was sent, so an end that exited
+  right after it dropped that acknowledgement and the peer exited 6 with
+  all the bytes delivered. Close now sends its end ahead of that
+  acknowledgement and returns once the session is done, at most 2 s (link
+  pathswitch `PeerEnded`, `TestPeerEnded`; relay client
+  `TestPSConnCloseThenExitAcknowledgesThePeersEnd`: 1 failure in 50 runs
+  before, 2000 of 2000 passes after).
+- Dependency update: relay client, relay-core and link pathswitch of round
+  r97.
+
 ## v0.1.9
 
 - **One direct connection on a long path is no longer held at 0.35
