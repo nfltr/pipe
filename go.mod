@@ -3,8 +3,8 @@ module github.com/nfltr/pipe
 go 1.27.2
 
 require (
-	github.com/nfltr/relay-core v0.20.12
-	github.com/nfltr/relay/client v0.30.1
+	github.com/nfltr/relay-core v0.20.13
+	github.com/nfltr/relay/client v0.31.0
 	github.com/spf13/viper v1.21.0
 )
 
