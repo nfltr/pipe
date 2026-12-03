@@ -342,6 +342,17 @@ PS> New-Item -ItemType Directory -Force "$HOME\bin" | Out-Null; Move-Item -Force
 PowerShell pipe does not; add `$HOME\bin` to `PATH` if it is not there
 yet.
 
+Once the repository has `release/mldsa65.pem`, an ML-DSA-65 public key,
+each release from then on also carries `SHA256SUMS.mldsa.sig`, a second
+signature of the same `SHA256SUMS` by nfltr-pipe's ML-DSA-65 release key, and
+`make release-verify` requires both. OpenSSL 3.5 or later checks it (stock
+macOS has none):
+
+```console
+$ curl -fsSLO https://raw.githubusercontent.com/nfltr/pipe/main/release/mldsa65.pem
+$ openssl pkeyutl -verify -pubin -inkey mldsa65.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.mldsa.sig
+```
+
 With Go, built from source instead of the signed binary:
 
 ```console
@@ -355,13 +366,15 @@ $ go build ./cmd/nfltr-pipe
 $ make check          # gofmt, vet, -race tests and the README examples (each against a relay core run in the test)
 $ make spec           # the TLA+ model (spec/Pipe.tla), its witnesses and mutants
 $ make spec-traces    # every session end of the tests checked against the model
-$ make release-dryrun # the release files in dist/, built twice and compared, signed with a throwaway key
+$ make release-dryrun # the release files in dist/, built twice and compared, signed with throwaway Ed25519 and ML-DSA-65 keys
 $ make reliability    # the reliability matrix (Linux, docker): docs/reliability.md
 ```
 
 A release is `make release`, `make release-sign` (the key in
-`~/.config/nfltr-pipe/release-signing-key`, or `SIGNING_KEY=<key>`),
-`make release-verify` (against `release/allowed_signers`) on a clean
+`~/.config/nfltr-pipe/release-signing-key`, or `SIGNING_KEY=<key>`; once
+`release/mldsa65.pem` exists also `~/.config/nfltr-pipe/release-mldsa.key`,
+or `MLDSA_SIGNING_KEY=<key>`), `make release-verify` (against
+`release/allowed_signers` and `release/mldsa65.pem`) on a clean
 checkout of its tag, then the files in `dist/` attached to the tag's
 GitHub release.
 
