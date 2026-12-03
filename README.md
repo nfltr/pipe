@@ -342,8 +342,9 @@ PS> New-Item -ItemType Directory -Force "$HOME\bin" | Out-Null; Move-Item -Force
 PowerShell pipe does not; add `$HOME\bin` to `PATH` if it is not there
 yet.
 
-Once the repository has `release/mldsa65.pem`, an ML-DSA-65 public key,
-each release from then on also carries `SHA256SUMS.mldsa.sig`, a second
+`release/mldsa65.pem` is the ML-DSA-65 release public key (pinned
+2026-12-03, for use until 2028-12-03). Each release made since then also
+carries `SHA256SUMS.mldsa.sig`, a second
 signature of the same `SHA256SUMS` by nfltr-pipe's ML-DSA-65 release key, and
 `make release-verify` requires both. OpenSSL 3.5 or later checks it (stock
 macOS has none):
@@ -371,8 +372,8 @@ $ make reliability    # the reliability matrix (Linux, docker): docs/reliability
 ```
 
 A release is `make release`, `make release-sign` (the key in
-`~/.config/nfltr-pipe/release-signing-key`, or `SIGNING_KEY=<key>`; once
-`release/mldsa65.pem` exists also `~/.config/nfltr-pipe/release-mldsa.key`,
+`~/.config/nfltr-pipe/release-signing-key`, or `SIGNING_KEY=<key>`; and, as
+`release/mldsa65.pem` pins a key, `~/.config/nfltr-pipe/release-mldsa.key`
 or `MLDSA_SIGNING_KEY=<key>`), `make release-verify` (against
 `release/allowed_signers` and `release/mldsa65.pem`) on a clean
 checkout of its tag, then the files in `dist/` attached to the tag's
