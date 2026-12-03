@@ -252,7 +252,7 @@ func TestReceiverStopsEarly(t *testing.T) {
 // TestReceiverStopsEarly with the receiver's stdout failing only once the
 // whole stream and its end reached the receiver's side: its program
 // never took them, so the sender must not exit 0 either (the VM's
-// ordering of TestReceiverStopsEarly/relayed, lane PIPERACE).
+// ordering of TestReceiverStopsEarly/relayed).
 func TestReceiverStopsAfterArrival(t *testing.T) {
 	for _, p := range paths {
 		t.Run(p.name, func(t *testing.T) {
