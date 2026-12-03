@@ -490,7 +490,7 @@ def cells():
         out.append(dict(f64, name=f"drop-60s-{path}", path=path, bound=120, expect_l=(6,), expect_d=(6,),
                         fault=dict(kind="drop", s=60, at=30)))
         # The dialler finds no route to the relay for its first 2 s (a link coming back:
-        # its ARP entry still failed, lane PIPEEXIT5): the dial asks again within its
+        # its ARP entry still failed): the dial asks again within its
         # open bound and the session completes, both 0.
         out.append(dict(name=f"noroute-2s-{path}", l=MiB, d=MiB, path=path, fault=dict(kind="noroute", s=2)))
         # The relay is killed and restarted at 30 %: a relayed session is cut (both 6);

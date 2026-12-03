@@ -13,8 +13,7 @@
 # against an earlier PIPE_PREV a direct cell is carried relayed, and
 # anon-direct (CROSS_ANON_CELLS, a run of its own) must exit 12 at the
 # dialler (direct_required) both ways. The release after v0.1.7 is a hard
-# cut too (relay client's nf1 direct paths seal each byte once, hint d2:
-# nfltr docs/decisions/direct-once-2026-11-22.md): against v0.1.7 a direct
+# cut too (relay client's nf1 direct paths seal each byte once, hint d2): against v0.1.7 a direct
 # cell is carried relayed, and in anon-direct this dialler exits 12 at
 # once (the listener's hint is the older d1), while the older dialler
 # exits 6 (its reset, naming the listener's reason: no direct path formed

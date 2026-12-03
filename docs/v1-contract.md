@@ -129,8 +129,7 @@ with an account is carried relayed, and a dial of a listener with no
 account exits 12 (`direct_required`); `cross.sh` requires both against an
 earlier `PIPE_PREV`. The release after v0.1.7 is the same kind of cut: its
 relay client frames an nf1 direct path over per-epoch channels (each byte
-sealed once; listener hint `d2`, nfltr
-`docs/decisions/direct-once-2026-11-22.md`), so against v0.1.7 a direct
+sealed once; listener hint `d2`), so against v0.1.7 a direct
 cell is carried relayed; to a listener with no account a newer dialler
 exits 12 at once, an older one 6 (its reset, carrying the listener's
 reason). v0.2.0 is a hard cut at the relay (relay client generation 4:

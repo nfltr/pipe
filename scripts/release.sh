@@ -14,8 +14,8 @@
 #   verify  SHA256SUMS.sshsig against release/allowed_signers (and, once
 #           release/mldsa65.pem exists, SHA256SUMS.mldsa.sig against it:
 #           both required), then every
-#           file against SHA256SUMS; prints the line to set in hosted's
-#           web/site/flagship-releases.yaml (it never pushes hosted)
+#           file against SHA256SUMS; prints the line to set in the release
+#           tooling's web/site/flagship-releases.yaml (it never pushes it)
 #   dryrun  build twice and compare, sign with a throwaway key, verify
 set -eu
 cd "$(dirname "$0")/.."
@@ -65,8 +65,8 @@ sign)
 	;;
 verify)
 	verify dist release/allowed_signers "$PINNED_MLDSA"
-	# hosted's web/site/flagship-releases.yaml names the latest release; ops-alerts alerts while it lags the tag.
-	echo "set in hosted web/site/flagship-releases.yaml: pipe: $(git describe --tags --exact-match 2>/dev/null || echo '<the tag, vX.Y.Z>')"
+	# The release tooling's web/site/flagship-releases.yaml names the latest release.
+	echo "set in the release tooling's web/site/flagship-releases.yaml: pipe: $(git describe --tags --exact-match 2>/dev/null || echo '<the tag, vX.Y.Z>')"
 	;;
 dryrun)
 	tmp=$(mktemp -d)

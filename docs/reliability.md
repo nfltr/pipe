@@ -221,7 +221,7 @@ nfltr-pipe: none is worked around here.
    v0.23.8).
 
 4. **Relayed, an end exits 0 while its peer holds a prefix** (relay
-   client `nfnet`, lane SENDONCE: send's defect 3, the same assumption).
+   client `nfnet`, the same assumption as in send).
    A relayed `Close` returns once the session's frames are written to the
    relay, not once the peer took them (`nfnet.Conn.Close` promises the
    peer's acknowledgement on a direct path only). When the peer's link
@@ -248,8 +248,8 @@ nfltr-pipe: none is worked around here.
 
 5. **An end exits 0 when its peer's program failed after its transport
    took the whole stream** (link far end and `pathswitch`, relay client
-   `agent`; lane PIPERACE). `TestReceiverStopsEarly/relayed`
-   failed 4 of 200 on the Linux CI VM (relay client v0.27.0, relay-core
+   `agent`). `TestReceiverStopsEarly/relayed`
+   failed 4 of 200 on the Linux CI machine (relay client v0.27.0, relay-core
    v0.20.0): the dialler's stdout failed at its first write, yet the
    listener exited 0. The SDK acknowledges an end once the receiving
    side's transport holds it, not once its program read it: link's far
@@ -267,7 +267,7 @@ nfltr-pipe: none is worked around here.
    300 ms): fails on both paths, 100 of 100 on the VM. The fix belongs to
    the transport: an end is acknowledged once the far end's reader took
    it (as quiclink's 'E' at Read's io.EOF already is). A prototype
-   (`~/nfltr-evidence/piperace/`) passes both reproducers but ends clean
+   passes both reproducers but ends clean
    relayed sessions at the 30 s idle bound: under end-to-end TLS the
    reader stops at close_notify and never reads the link's END, so each
    end's Close waits for the other's ENDACK. The fix needs link's
@@ -276,7 +276,7 @@ nfltr-pipe: none is worked around here.
    after close_notify. Fixed in link v0.14.1 (pathswitch v0.1.6) and
    relay client v0.28.1 (lanes ENDACK, ENDACKFIX; link
    `spec/RelayedClose.tla`, `EndAckLeg.tla`, `DirectPath.tla`, relay
-   `spec/TLSEnd.tla`), round r86: a far end acknowledges the end once its
+   `spec/TLSEnd.tla`): a far end acknowledges the end once its
    program read it (Read's io.EOF, or a Close with every byte read), so
    the sender's Close is nil only then; `TestReceiverStopsAfterArrival`
    passes on both paths (200 of 200 red on the VM before).

@@ -29,7 +29,7 @@ func (e eofCut) Read(p []byte) (int, error) {
 	return n, err
 }
 
-// TestRelayedEndDropAfterLastByte (lane SENDONCE, send's defect 3 checked
+// TestRelayedEndDropAfterLastByte (checked
 // here): relayed, the dialler's link to the relay stops carrying (a drop,
 // not a close) once the listener's stdin ended. The listener's Close
 // returns once the relay has its bytes; the dialler never gets the tail
